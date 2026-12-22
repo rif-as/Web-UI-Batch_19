@@ -1,0 +1,139 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-22T06:35:51.978Z",
+    "end": "2026-12-22T06:36:05.374Z",
+    "duration": 13396,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "1deed0d2-987c-439d-b3a6-ce683e853197",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "22fd663c-6186-4406-bc5e-8a9d412f2cde",
+          "title": "Sign In Test",
+          "fullFile": "D:\\WebUi19\\test\\google.js",
+          "file": "\\test\\google.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should Success Sign In to belajarbareng",
+              "fullTitle": "Sign In Test Should Success Sign In to belajarbareng",
+              "timedOut": false,
+              "duration": 5886,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.get(\"https://belajar-bareng.onrender.com/\");\nlet username = await driver.findElement({id : \"username\"});\nlet password = await driver.findElement({id : \"password\"});\nlet signIn = await driver.findElement({id : \"sign-in-submit\"});\nawait username.sendKeys(\"belajarbareng\");\nawait password.sendKeys(\"belajarbareng\");\nawait signIn.click();\nlet title = await driver.getTitle();\nassert.strictEqual(title, \"User Management\");\nawait driver.sleep(3000)\nawait driver.quit();",
+              "err": {},
+              "uuid": "eefea978-6b76-4cdc-8295-d0399c9a4fdf",
+              "parentUUID": "22fd663c-6186-4406-bc5e-8a9d412f2cde",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "eefea978-6b76-4cdc-8295-d0399c9a4fdf"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5886,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "72a58a7d-7dbe-414d-9ff1-2daa8f25735c",
+          "title": "Add User Test",
+          "fullFile": "D:\\WebUi19\\test\\google.js",
+          "file": "\\test\\google.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should Open Add User",
+              "fullTitle": "Add User Test Should Open Add User",
+              "timedOut": false,
+              "duration": 7496,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.get(\"https://belajar-bareng.onrender.com/\");\nlet username = await driver.findElement({id : \"username\"});\nlet password = await driver.findElement({id : \"password\"});\nlet signIn = await driver.findElement({id : \"sign-in-submit\"});\nawait username.sendKeys(\"belajarbareng\");\nawait password.sendKeys(\"belajarbareng\");\nawait signIn.click();\nawait driver.sleep(500);\nlet addUser = await driver.findElement({id : \"add-user-button\"});\nawait addUser.click();\nconst idName = `Nama${(String.fromCharCode(Math.floor(Math.random() * (122 - 97) + 97)))}${(String.fromCharCode(Math.floor(Math.random() * (122 - 97) + 97)))}`;\nconst idAge = Math.floor(Math.random()*100);\nlet userId = await driver.findElement({id : \"add-username\"});\nlet userAge = await driver.findElement({id : \"add-user-age\"});\nlet submitUser = await driver.findElement({id : \"submit-new-user\"});\nawait userId.sendKeys(idName);\nawait userAge.sendKeys(idAge);\nawait submitUser.click();\nawait driver.sleep(1000);\nlet userAdded = await driver.wait(\n    until.elementLocated(\n        By.xpath(\"//*[@id='success-added']\")\n    ),\n    10000\n)\nassert.strictEqual(\n    await userAdded.isDisplayed(),\n    true\n);\nawait driver.sleep(3000);\nawait driver.quit();",
+              "err": {},
+              "uuid": "1a8ecdc0-b806-46c6-8a7e-2b781042e444",
+              "parentUUID": "72a58a7d-7dbe-414d-9ff1-2daa8f25735c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "1a8ecdc0-b806-46c6-8a7e-2b781042e444"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 7496,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 10000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
