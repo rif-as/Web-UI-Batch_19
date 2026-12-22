@@ -21,56 +21,10 @@ describe("Sign In Test", function () {
         await driver.sleep(3000)
         await driver.quit();
     });
-/*
-    it("Should Success Opem Add User Page", async function () {
-        const driver = await new Builder().forBrowser("chrome").build();
-
-        
-        let username = await driver.findElement({id : "username"});
-        let password = await driver.findElement({id : "password"});
-        let signIn = await driver.findElement({id : "sign-in-submit"});
-
-        await username.sendKeys("belajarbareng");
-        await password.sendKeys("belajarbareng");
-        await signIn.click();
-
-        let addUser = await driver.findElement({id : "add-user-button"});
-        await addUser.click();
-
-        let userAdd = await driver.wait(
-            until.elementLocated(
-                By.xpath("//*[@id='add-users-title']")
-            ),
-            10000
-        )
-
-        assert.strictEqual(
-            await userAdd.isDisplayed(),
-            true
-        );
-
-        await driver.sleep(3000)
-        await driver.quit();
-    });
-
-    // it("Should Success Add User", async function () {
-    //     const idNumber = Math.floor(Math.random()*1000);
-    //     const idAge = Math.floor(Math.random()*100);
-
-    //     let userId = await driver.findElement({id : "userId"});
-    //     let userAge = await driver.findElement({id : "userAge"});
-
-    //     await userId.sendKeys(`Nama${(idNumber)}`);
-    //     await userAge.sendKeys(idAge);
-
-    //     await driver.sleep(3000)
-    //     await driver.quit();
-    // });
-*/
 });
 
 describe("Add User Test", function () {
-it("Should Open Add User", async function () {
+it("Should Succes Add User", async function () {
         const driver = await new Builder().forBrowser("chrome").build();
         await driver.get("https://belajar-bareng.onrender.com/");
 
